@@ -1,0 +1,15 @@
+services:
+  safeops-edge:
+    build: .
+    container_name: safeops-edge-demo
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8765
+    volumes:
+      - safeops-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  safeops-data:

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090e17" />
+  <meta name="description" content="SafeOps Edge — proactive workplace safety intelligence for existing CCTV infrastructure." />
+  <title>SafeOps Edge | Operations Command</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2319c69a' d='M32 3 55 12v17c0 15-9 26-23 32C18 55 9 44 9 29V12z'/%3E%3Cpath fill='%23090e17' d='m28 42-11-11 5-5 6 6 14-15 5 5z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 34 8.5v10.1c0 8.7-5.4 15.3-14 18.4C11.4 33.9 6 27.3 6 18.6V8.5L20 3Z"/><path d="m13.4 20.2 4.4 4.3 9.2-10"/></svg></div>
+        <div class="brand-name"><span>SAFEOPS</span><small>EDGE INTELLIGENCE</small></div>
+        <button class="icon-button sidebar-close" data-action="close-sidebar" aria-label="Close navigation">×</button>
+      </div>
+      <button class="site-switcher" data-action="site-switcher">
+        <span class="site-avatar">ND</span><span class="site-copy"><strong>North Dock Facility</strong><small>Islamabad · Site 01</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span><span>Command center</span><span class="nav-hint">01</span></button>
+        <button class="nav-item" data-view="operations"><span class="nav-icon">▦</span><span>Live operations</span><span class="live-dot"></span></button>
+        <button class="nav-item" data-view="incidents"><span class="nav-icon">◈</span><span>Incident center</span><span class="nav-count" id="nav-incident-count">06</span></button>
+        <button class="nav-item" data-view="risk"><span class="nav-icon">⌁</span><span>Risk intelligence</span></button>
+        <button class="nav-item" data-view="cameras"><span class="nav-icon">◎</span><span>Camera fleet</span></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span><span>Analytics & reports</span></button>
+      </nav>
+      <div class="nav-label nav-label-spaced">ENGINEERING</div>
+      <nav class="primary-nav" aria-label="Engineering navigation">
+        <button class="nav-item" data-view="models"><span class="nav-icon">⌘</span><span>Models & runtime</span></button>
+        <button class="nav-item" data-view="audit"><span class="nav-icon">≡</span><span>Audit trail</span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>System settings</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="edge-node-card">
+        <div class="edge-node-head"><span class="edge-pulse"></span><span>EDGE NODE</span><span class="edge-health">DEMO</span></div>
+        <strong>ORIN-EDGE-01</strong>
+        <div class="node-meta"><span>Pipeline state</span><b>Simulated</b></div>
+        <div class="node-meta"><span>Telemetry</span><b class="green-text">Nominal</b></div>
+        <div class="node-progress"><i style="width:34%"></i></div>
+        <small>Runtime figures are not hardware benchmarks.</small>
+      </div>
+      <div class="profile-row">
+        <div class="profile-avatar">AN</div><div class="profile-copy"><strong>Ammara Noor</strong><small>Computer Vision Engineer</small></div><button class="more-button" data-action="profile-menu" aria-label="Profile menu">···</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button menu-trigger" data-action="open-sidebar" aria-label="Open navigation">☰</button><span class="crumb-root">NORTH DOCK</span><span class="crumb-sep">/</span><span class="crumb-current" id="crumb-current">COMMAND CENTER</span></div>
+        <div class="topbar-right">
+          <div class="demo-chip"><span class="demo-dot"></span> SIMULATION ENVIRONMENT</div>
+          <div class="topbar-divider"></div>
+          <button class="icon-button" data-action="notifications" aria-label="Notifications">♧<i class="notification-dot"></i></button>
+          <button class="help-button" data-action="technical-note">?</button>
+        </div>
+      </header>
+      <div id="view-root" class="view-root" aria-live="polite"></div>
+      <footer class="app-footer"><span>SAFEOPS EDGE <b>v0.9.0</b></span><span>LOCAL DEMO INSTANCE <i></i> NO LIVE CCTV CONNECTED</span><span>ENGINEERING CASE STUDY · AMMARA NOOR</span></footer>
+    </main>
+  </div>
+
+  <div class="drawer-scrim" id="drawer-scrim" data-action="close-drawer"></div>
+  <aside class="detail-drawer" id="detail-drawer" aria-label="Incident details"></aside>
+  <div class="modal-layer" id="modal-layer" aria-modal="true" role="dialog" aria-hidden="true"></div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

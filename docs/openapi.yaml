@@ -1,0 +1,131 @@
+openapi: 3.1.0
+info:
+  title: SafeOps Edge Local Demo API
+  version: 0.9.0
+  description: >-
+    Local single-workspace persistence and rule-evaluation API. This service does
+    not perform video ingestion, detector inference, action recognition or
+    production authentication.
+servers:
+  - url: http://127.0.0.1:8765
+paths:
+  /api/health:
+    get:
+      summary: Runtime health
+      responses:
+        '200':
+          description: Demo service health and inference connection state.
+  /api/state:
+    get:
+      summary: Read complete local workspace state
+      responses:
+        '200':
+          description: Events, cameras, audit history and rule thresholds.
+    put:
+      summary: Persist complete local workspace state
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [events, cameras, audit, thresholds]
+              properties:
+                events: { type: array, items: { type: object } }
+                cameras: { type: array, items: { type: object } }
+                audit: { type: array, items: { type: object } }
+                thresholds: { type: object }
+      responses:
+        '200':
+          description: Workspace state persisted to the local SQLite store.
+        '400':
+          description: Invalid payload or event contract violation.
+        '413':
+          description: Request body exceeds the local API body-size limit.
+  /api/events:
+    get:
+      summary: Read incident fixtures
+      responses:
+        '200':
+          description: Local incident fixture collection.
+  /api/cameras:
+    get:
+      summary: Read camera metadata
+      responses:
+        '200':
+          description: Local camera registry.
+  /api/risk/evaluate:
+    post:
+      summary: Evaluate a calibrated track interaction
+      description: >-
+        Uses constant-velocity kinematics to estimate entry into a safety envelope
+        and combines normalised risk factors into a triage score. This is not an
+        accident prediction or probability of harm.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject, equipment, risk_factors]
+              properties:
+                subject: { $ref: '#/components/schemas/MotionState' }
+                equipment: { $ref: '#/components/schemas/MotionState' }
+                envelope_radius_m: { type: number, exclusiveMinimum: 0, default: 2 }
+                horizon_s: { type: number, exclusiveMinimum: 0, default: 10 }
+                risk_factors: { $ref: '#/components/schemas/RiskFactors' }
+      responses:
+        '200':
+          description: Safety-envelope result and explainable review score.
+        '400':
+          description: Missing fields or invalid/non-finite values.
+  /api/zones/contains:
+    post:
+      summary: Check point membership in a 2-D polygon
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [point, polygon]
+              properties:
+                point:
+                  type: array
+                  minItems: 2
+                  maxItems: 2
+                  items: { type: number }
+                polygon:
+                  type: array
+                  minItems: 3
+                  items:
+                    type: array
+                    minItems: 2
+                    maxItems: 2
+                    items: { type: number }
+      responses:
+        '200':
+          description: Point-in-polygon result.
+        '400':
+          description: Invalid geometry.
+components:
+  schemas:
+    MotionState:
+      type: object
+      required: [x_m, y_m, vx_mps, vy_mps]
+      description: Calibrated ground-plane position and velocity, not image pixels.
+      properties:
+        x_m: { type: number }
+        y_m: { type: number }
+        vx_mps: { type: number }
+        vy_mps: { type: number }
+        track_id: { type: string }
+    RiskFactors:
+      type: object
+      required: [proximity, closing_velocity, zone_context, persistence, visual_confidence]
+      properties:
+        proximity: { type: number, minimum: 0, maximum: 1 }
+        closing_velocity: { type: number, minimum: 0, maximum: 1 }
+        zone_context: { type: number, minimum: 0, maximum: 1 }
+        persistence: { type: number, minimum: 0, maximum: 1 }
+        visual_confidence: { type: number, minimum: 0, maximum: 1 }

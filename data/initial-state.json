@@ -1,0 +1,15 @@
+{
+  "events": [],
+  "cameras": [
+    {"id":"CAM-01","name":"Assembly Floor","zone":"Production · East","location":"Building A / Bay 1","status":"Registered","resolution":"1920 × 1080","description":"Main assembly floor overview."},
+    {"id":"CAM-02","name":"Loading Lane","zone":"Logistics · North","location":"Dock / Lane 02","status":"Registered","resolution":"1920 × 1080","description":"Vehicle and pedestrian separation area."},
+    {"id":"CAM-03","name":"Pedestrian Route","zone":"Logistics · Central","location":"Aisle / Walkway 03","status":"Registered","resolution":"1920 × 1080","description":"Marked employee pedestrian route."},
+    {"id":"CAM-04","name":"Dock Crossing","zone":"Logistics · South","location":"Dock / Crossing 04","status":"Registered","resolution":"1920 × 1080","description":"Forklift and pedestrian crossing."},
+    {"id":"CAM-05","name":"Cross-Aisle","zone":"Warehouse · A","location":"Warehouse / Aisle 05","status":"Registered","resolution":"1920 × 1080","description":"Cross-aisle movement monitoring."},
+    {"id":"CAM-06","name":"Warehouse Aisle","zone":"Warehouse · A","location":"Warehouse / Aisle 06","status":"Registered","resolution":"1920 × 1080","description":"Storage aisle visibility."},
+    {"id":"CAM-07","name":"Electrical Room","zone":"Utilities · West","location":"Building B / Utility 07","status":"Registered","resolution":"1920 × 1080","description":"Electrical equipment access area."},
+    {"id":"CAM-08","name":"Utility Bay","zone":"Utilities · West","location":"Building B / Utility 08","status":"Registered","resolution":"1920 × 1080","description":"Controlled equipment interaction zone."}
+  ],
+  "audit": [],
+  "thresholds": {"ttc":2.5,"proximity":4.0,"dwell":1.2,"confidence":0.65,"confirmation":1.5}
+}
