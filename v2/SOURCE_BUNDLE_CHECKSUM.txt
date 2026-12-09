@@ -1,6 +1,6 @@
 SafeOps-Edge-V2-Real-Dataset.zip
-Size: 48,393 bytes
-Files: 45
-SHA-256: b1edcdf1e24502c1ef9d02764d5ab3a2a9d1b2cb204cc241ae161c9212acea81
+Size: 44,912 bytes
+Files: 35
+SHA-256: fbac252760f13af5939fd7e97faccaedf3a86b0a7efb002be9ed823749fb933a
 
-The runnable source bundle is delivered as a downloadable project file in this conversation. Verify it with the SHA-256 value above.
+This archive contains the runnable SafeOps Edge V2 source, not the raw CCTV dataset. The dataset is downloaded separately from its public source according to its licence and attribution terms.
