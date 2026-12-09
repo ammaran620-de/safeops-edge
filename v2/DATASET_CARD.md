@@ -10,7 +10,7 @@
 - Collection site: one production facility in Eskişehir, Türkiye.
 - Collection period: 5 November 2022–13 December 2022.
 - Recording: two security-camera viewpoints; 1920×1080, 24 FPS, H.264 MP4.
-- Size: 691 labelled clips; Voxel51 mirror reports 566 train / 125 test and approximately 10 GB total.
+- Size: 691 labelled clips; the Voxel51 dataset card documents train/test sample tags with 566 train / 125 test. The total download byte size is not stated in the source record.
 
 ## Classes
 
