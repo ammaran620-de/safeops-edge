@@ -9,6 +9,14 @@ The project is built around one practical operating principle: a safety signal i
 
 > **Demonstration boundary:** This release includes a complete interactive product walkthrough, a local SQLite-backed workspace API and a tested spatiotemporal rule-engine service. The camera scenes and seeded incident records are deterministic demo fixtures. No live RTSP stream, trained detector, multi-object tracking model, action-recognition model or Jetson runtime is connected in this release. Runtime performance is intentionally reported as *not measured* rather than estimated.
 
+## Version 2 — real CCTV dataset benchmark
+
+V2 is now documented under [v2/README.md](v2/README.md). It adds a real industrial CCTV video-classification experiment, MariaDB-backed evaluation records, a FastAPI review API and an evidence dashboard.
+
+**Dataset:** 691 clips from one production facility, with the published 566-train / 125-test split. The V2 source package is designed to download the original dataset from its public provider; raw video is not committed here. **No model accuracy is claimed until the full held-out test run has been completed.**
+
+See [dataset provenance](v2/DATASET_CARD.md), [experiment protocol](v2/EXPERIMENT_PROTOCOL.md), [V1 engineering audit](v2/V1_AUDIT.md), and [source bundle checksum](v2/SOURCE_BUNDLE_CHECKSUM.txt).
+
 ## Product areas
 
 | Workspace | Capability |
