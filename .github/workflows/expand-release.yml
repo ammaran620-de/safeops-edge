@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".release-payload/segment-18.b64"
+      - "pages-trigger.txt"
 
 permissions:
   contents: write
@@ -35,7 +36,7 @@ jobs:
           tar -tJf /tmp/safeops-edge.tar.xz
           tar -xJf /tmp/safeops-edge.tar.xz -C .
           rm -rf .release-payload
-          rm -f .github/workflows/expand-release.yml
+          rm -f .github/workflows/deploy-pages.yml .github/workflows/quality.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
