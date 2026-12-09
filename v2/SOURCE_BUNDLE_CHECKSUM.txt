@@ -1,0 +1,6 @@
+SafeOps-Edge-V2-Real-Dataset.zip
+Size: 48,393 bytes
+Files: 45
+SHA-256: b1edcdf1e24502c1ef9d02764d5ab3a2a9d1b2cb204cc241ae161c9212acea81
+
+The runnable source bundle is delivered as a downloadable project file in this conversation. Verify it with the SHA-256 value above.
