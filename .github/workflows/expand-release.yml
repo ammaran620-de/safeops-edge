@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".release-bundle/part-10.b64"
+      - ".release-payload/segment-12.b64"
 
 permissions:
   contents: write
@@ -27,13 +27,13 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Expand full source bundle
+      - name: Verify and expand the release bundle
         run: |
           set -euo pipefail
-          cat .release-bundle/part-*.b64 | base64 --decode > /tmp/safeops-edge.tar.xz
+          cat .release-payload/segment-*.b64 | base64 --decode > /tmp/safeops-edge.tar.xz
           tar -tJf /tmp/safeops-edge.tar.xz
           tar -xJf /tmp/safeops-edge.tar.xz -C .
-          rm -rf .release-bundle
+          rm -rf .release-payload .release-bundle
           rm -f .github/workflows/expand-release.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
