@@ -6,7 +6,7 @@ V2 is the real-data research build, separated from the V1 synthetic operator wal
 
 ## Real dataset
 
-V2 targets the *Video Dataset for Safe and Unsafe Behaviours* by Oğuzhan Önal and Emre Dandıl, Mendeley Data v1, DOI 10.17632/xjmtb22pff.1. The dataset contains 691 real industrial CCTV clips collected at a production facility in Eskişehir, Türkiye. The Voxel51 mirror publishes 566 train and 125 test samples. Dataset size is approximately 10 GB. License: CC BY 4.0; preserve attribution and do not upload or redistribute raw videos through this repository.
+V2 targets the *Video Dataset for Safe and Unsafe Behaviours* by Oğuzhan Önal and Emre Dandıl, Mendeley Data v1, DOI 10.17632/xjmtb22pff.1. The dataset contains 691 real industrial CCTV clips collected at a production facility in Eskişehir, Türkiye. The Voxel51 mirror publishes 566 train and 125 test samples. The published dataset record lists the clip count and video characteristics but does not state a total downloadable byte size. License: CC BY 4.0; preserve attribution and do not upload or redistribute raw videos through this repository.
 
 - [Mendeley Data record](https://data.mendeley.com/datasets/xjmtb22pff/1)
 - [Voxel51 Hugging Face mirror](https://huggingface.co/datasets/Voxel51/Safe_and_Unsafe_Behaviours)
