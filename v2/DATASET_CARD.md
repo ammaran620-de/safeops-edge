@@ -37,6 +37,6 @@ The preparation script writes dataset_card.json beside the CSV manifest with sou
 
 ## Citation
 
-Önal, O., & Dandıl, E. (2024). Video dataset for the detection of safe and unsafe behaviours in workplaces. Data in Brief, 56, 110756. https://doi.org/10.1016/j.dib.2024.110756
+Önal, O., & Dandıl, E. (2024). Video dataset for the detection of safe and unsafe behaviours in workplaces. Data in Brief, 56, 110756. https://doi.org/10.1016/j.dib.2024.110791
 
 Data record: https://doi.org/10.17632/xjmtb22pff.1
