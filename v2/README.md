@@ -10,7 +10,7 @@ V2 targets the *Video Dataset for Safe and Unsafe Behaviours* by Oğuzhan Önal 
 
 - [Mendeley Data record](https://data.mendeley.com/datasets/xjmtb22pff/1)
 - [Voxel51 Hugging Face mirror](https://huggingface.co/datasets/Voxel51/Safe_and_Unsafe_Behaviours)
-- [Dataset paper](https://doi.org/10.1016/j.dib.2024.110756)
+- [Dataset paper](https://doi.org/10.1016/j.dib.2024.110791)
 
 Eight clip-level labels:
 - Unsafe: Safe Walkway Violation; Unauthorized Intervention; Opened Panel Cover; Carrying Overload with Forklift.
