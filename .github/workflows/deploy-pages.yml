@@ -8,6 +8,7 @@ on:
       - "app.js"
       - "styles.css"
       - ".github/workflows/deploy-pages.yml"
+      - "v2/preview/index.html.gz"
   workflow_dispatch:
 
 permissions:
@@ -47,6 +48,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/safeops-site"
           cp index.html app.js styles.css "$RUNNER_TEMP/safeops-site/"
+          mkdir -p "$RUNNER_TEMP/safeops-site/v2"
+          gzip -dc v2/preview/index.html.gz > "$RUNNER_TEMP/safeops-site/v2/index.html"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
