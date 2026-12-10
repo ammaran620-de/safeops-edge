@@ -1,0 +1,63 @@
+name: Publish verified benchmark artifacts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-benchmark-artifacts.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download the completed benchmark artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: safeops-original-cctv-benchmark
+          path: benchmark-artifact
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ammaran620-de/safeops-edge
+          run-id: 48505926615
+
+      - name: Verify and publish durable model evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Artifact contents:"
+          find benchmark-artifact -maxdepth 4 -type f -printf '%p %s bytes\n' | sort
+          test -s benchmark-artifact/artifacts/real-cctv/metrics.json
+          test -s benchmark-artifact/artifacts/real-cctv/best_model.pt
+          test -s benchmark-artifact/data/real-cctv/manifest.csv
+          test "$(wc -l < benchmark-artifact/artifacts/real-cctv/predictions.csv)" -eq 126
+          python - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("benchmark-artifact")
+          metrics = json.loads((root / "artifacts/real-cctv/metrics.json").read_text())
+          assert metrics["test_clips"] == 125
+          assert metrics["run"]["test"] == 125
+          assert len(list((root / "data/real-cctv/raw/data").glob("*.mp4"))) == 691
+          print("Full split and raw source files verified.")
+          PY
+          mkdir -p v3/benchmark/latest
+          cp benchmark-artifact/artifacts/real-cctv/metrics.json v3/benchmark/latest/
+          cp benchmark-artifact/artifacts/real-cctv/predictions.csv v3/benchmark/latest/
+          cp benchmark-artifact/artifacts/real-cctv/history.json v3/benchmark/latest/
+          cp benchmark-artifact/artifacts/real-cctv/confusion_matrix.png v3/benchmark/latest/
+          cp benchmark-artifact/artifacts/real-cctv/benchmark-report.md v3/benchmark/latest/
+          cp benchmark-artifact/artifacts/real-cctv/best_model.pt v3/benchmark/latest/
+          cp benchmark-artifact/data/real-cctv/manifest.csv v3/benchmark/latest/
+          cp benchmark-artifact/data/real-cctv/dataset_card.json v3/benchmark/latest/
+          sha256sum v3/benchmark/latest/best_model.pt v3/benchmark/latest/manifest.csv > v3/benchmark/latest/ARTIFACTS.sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v3/benchmark/latest
+          git commit -m "Publish verified CCTV model checkpoint and source manifest"
+          git push origin HEAD:main
