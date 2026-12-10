@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           cp v3/benchmark_runner.py real_cctv_benchmark.py
-          echo "97123190e630a85078f59f358e2ae9a402f4c5531e1f9b6e8b000ec46618248e  real_cctv_benchmark.py" | sha256sum --check
+          echo "f76744218f9f078d4f7dbfb6792466913d085e80620a765fa4ab6bbd39273106  real_cctv_benchmark.py" | sha256sum --check
           python -m py_compile real_cctv_benchmark.py
 
       - name: Set up Python
