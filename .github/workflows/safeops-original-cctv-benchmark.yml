@@ -1,0 +1,146 @@
+name: SafeOps original CCTV benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "v3-source/real_cctv_benchmark.py.gz.b64"
+      - ".github/workflows/safeops-original-cctv-benchmark.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: safeops-original-cctv-benchmark
+  cancel-in-progress: false
+
+jobs:
+  train-and-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root_only_local
+          MARIADB_DATABASE: safeops_v3
+          MARIADB_USER: safeops
+          MARIADB_PASSWORD: safeops_local_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=30
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Check runner capacity
+        run: |
+          df -h /
+          python - <<'PY'
+          import shutil
+          free = shutil.disk_usage("/").free
+          print(f"Free disk: {free / 1024**3:.2f} GiB")
+          if free < 12 * 1024**3:
+              raise SystemExit("Not enough disk for the pinned original CCTV dataset.")
+          PY
+
+      - name: Restore benchmark runner
+        run: |
+          set -euo pipefail
+          base64 --decode v3-source/real_cctv_benchmark.py.gz.b64 | gzip -dc > real_cctv_benchmark.py
+          echo "22f7b6d722d074c94aba089171b24785e2ade02ea85ca58207d34bdffe3ee8c1  real_cctv_benchmark.py" | sha256sum --check
+          python -m py_compile real_cctv_benchmark.py
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU training dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy pandas requests scikit-learn matplotlib opencv-python-headless pymysql
+
+      - name: Verify MariaDB
+        env:
+          MYSQL_PWD: root_only_local
+        run: |
+          for i in $(seq 1 60); do
+            if mysqladmin ping -h 127.0.0.1 -uroot --silent; then break; fi
+            sleep 2
+          done
+          mysql -h 127.0.0.1 -uroot -e "SELECT VERSION();"
+
+      - name: Download original videos, train and evaluate official test split
+        env:
+          OMP_NUM_THREADS: "4"
+          MKL_NUM_THREADS: "4"
+        run: |
+          python real_cctv_benchmark.py --epochs 6 --batch-size 4 --frames 4 --size 160 --seed 42
+
+      - name: Verify full held-out evaluation and MariaDB persistence
+        env:
+          MYSQL_PWD: safeops_local_password
+        run: |
+          python - <<'PY'
+          import json, pathlib, pymysql
+          p = pathlib.Path("artifacts/real-cctv/metrics.json")
+          if not p.exists():
+              raise SystemExit("Metrics were not produced.")
+          m = json.loads(p.read_text())
+          if m["test_clips"] != 125 or m["run"]["test"] != 125:
+              raise SystemExit("Official test evaluation must contain all 125 clips.")
+          db = pymysql.connect(host="127.0.0.1", port=3306, user="safeops", password="safeops_local_password", database="safeops_v3")
+          with db.cursor() as c:
+              c.execute("SELECT COUNT(*) FROM benchmark_runs WHERE run_id=%s", (m["run"]["run_id"],))
+              run_count = c.fetchone()[0]
+              c.execute("SELECT COUNT(*) FROM benchmark_predictions WHERE run_id=%s", (m["run"]["run_id"],))
+              prediction_count = c.fetchone()[0]
+          db.close()
+          if run_count != 1 or prediction_count != 125:
+              raise SystemExit(f"MariaDB persistence incomplete: runs={run_count}, predictions={prediction_count}")
+          print(json.dumps({
+              "run_id": m["run"]["run_id"],
+              "accuracy_percent": round(m["accuracy"] * 100, 2),
+              "balanced_accuracy_percent": round(m["balanced_accuracy"] * 100, 2),
+              "macro_f1": round(m["macro_f1"], 4),
+              "unsafe_recall": round(m["unsafe_recall"], 4),
+              "test_clips": m["test_clips"],
+              "mariadb_runs": run_count,
+              "mariadb_predictions": prediction_count
+          }, indent=2))
+          PY
+
+      - name: Publish evidence files to repository
+        run: |
+          set -euo pipefail
+          mkdir -p v3/benchmark/latest
+          cp artifacts/real-cctv/metrics.json v3/benchmark/latest/
+          cp artifacts/real-cctv/predictions.csv v3/benchmark/latest/
+          cp artifacts/real-cctv/history.json v3/benchmark/latest/
+          cp artifacts/real-cctv/confusion_matrix.png v3/benchmark/latest/
+          cp artifacts/real-cctv/benchmark-report.md v3/benchmark/latest/
+          cp data/real-cctv/dataset_card.json v3/benchmark/latest/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v3/benchmark/latest
+          git commit -m "Publish measured original CCTV benchmark results" || echo "No new evidence files to commit."
+          git push origin HEAD:main || echo "::warning::Metrics artifact will remain available even if repository write-back is blocked."
+
+      - name: Upload run artifacts (metrics, checkpoint, predictions, confusion matrix)
+        uses: actions/upload-artifact@v4
+        with:
+          name: safeops-original-cctv-benchmark
+          path: |
+            artifacts/real-cctv/
+            data/real-cctv/manifest.csv
+            data/real-cctv/dataset_card.json
+          if-no-files-found: error
+          retention-days: 90
