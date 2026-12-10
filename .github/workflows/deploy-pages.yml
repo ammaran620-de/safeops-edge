@@ -9,6 +9,10 @@ on:
       - "styles.css"
       - ".github/workflows/deploy-pages.yml"
       - "v2/preview/index.html.gz"
+      - "v3/index.html"
+      - "v3/dashboard.css"
+      - "v3/dashboard.js"
+      - "v3/benchmark/latest/**"
   workflow_dispatch:
 
 permissions:
@@ -42,7 +46,9 @@ jobs:
         run: python -m py_compile server.py edge_engine/risk.py
 
       - name: Check frontend JavaScript
-        run: node --check app.js
+        run: |
+          node --check app.js
+          node --check v3/dashboard.js
 
       - name: Prepare static site
         run: |
@@ -50,6 +56,9 @@ jobs:
           cp index.html app.js styles.css "$RUNNER_TEMP/safeops-site/"
           mkdir -p "$RUNNER_TEMP/safeops-site/v2"
           gzip -dc v2/preview/index.html.gz > "$RUNNER_TEMP/safeops-site/v2/index.html"
+          mkdir -p "$RUNNER_TEMP/safeops-site/v3/benchmark/latest"
+          cp v3/index.html v3/dashboard.css v3/dashboard.js "$RUNNER_TEMP/safeops-site/v3/"
+          cp v3/benchmark/latest/* "$RUNNER_TEMP/safeops-site/v3/benchmark/latest/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
