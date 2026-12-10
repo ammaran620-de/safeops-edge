@@ -27,9 +27,9 @@
       "support": 13
     },
     "Carrying Overload with Forklift": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
       "support": 8
     },
     "Safe Walkway": {
@@ -39,7 +39,7 @@
       "support": 25
     },
     "Authorized Intervention": {
-      "precision": 1.0,
+      "precision": 1,
       "recall": 0.06666666666666667,
       "f1": 0.125,
       "support": 15
@@ -51,9 +51,9 @@
       "support": 13
     },
     "Safe Carrying": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
       "support": 8
     }
   },
@@ -152,7 +152,13 @@
     "validation": 85,
     "test": 125,
     "completed_at": "2026-12-10T08:50:41.614434+00:00",
-    "mean_model_ms_per_clip": 336.39328527200456
+    "mean_model_ms_per_clip": 336.39328527200456,
+    "epochs_requested": 6,
+    "batch_size": 4,
+    "frames_per_clip": 4,
+    "image_size": 160,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001
   },
   "dataset": {
     "name": "Video Dataset for Safe and Unsafe Behaviours",
