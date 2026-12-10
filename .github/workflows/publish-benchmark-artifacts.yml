@@ -43,12 +43,13 @@ jobs:
           metrics = json.loads((root / "artifacts/real-cctv/metrics.json").read_text())
           assert metrics["test_clips"] == 125
           assert metrics["run"]["test"] == 125
-          import pandas as pd
-          manifest = pd.read_csv(root / "data/real-cctv/manifest.csv")
-          assert len(manifest) == 691
-          assert int((manifest["split"] == "train").sum()) == 566
-          assert int((manifest["split"] == "test").sum()) == 125
-          assert manifest["sha256"].notna().all() and (manifest["sha256"].str.len() == 64).all()
+          import csv
+          with (root / "data/real-cctv/manifest.csv").open(newline="") as handle:
+              rows = list(csv.DictReader(handle))
+          assert len(rows) == 691
+          assert sum(row["split"] == "train" for row in rows) == 566
+          assert sum(row["split"] == "test" for row in rows) == 125
+          assert all(len(row["sha256"]) == 64 for row in rows)
           print("Full source manifest, split and per-video SHA-256 records verified. Raw MP4 files remain excluded from this artifact.")
           PY
           mkdir -p v3/benchmark/latest
