@@ -190,6 +190,7 @@ def main():
     a=ap.parse_args()
     seed_all(a.seed); torch.set_num_threads(4)
     root=Path("data/real-cctv"); out=Path("artifacts/safeops-temporal"); cache=root/"r3d-cache"
+    root.mkdir(parents=True,exist_ok=True)
     out.mkdir(parents=True,exist_ok=True)
     rows,card=source.inventory(root); source.download(rows,root)
     df=pd.DataFrame(rows); trainall=df[df.split=="train"].reset_index(drop=True); test=df[df.split=="test"].reset_index(drop=True)
