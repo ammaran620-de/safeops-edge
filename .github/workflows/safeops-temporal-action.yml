@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install numpy pandas requests scikit-learn matplotlib opencv-python-headless
+          python -m pip install numpy pandas requests scikit-learn matplotlib opencv-python-headless pymysql
 
       - name: Compile temporal benchmark
         run: python -m py_compile v3/temporal_action_benchmark.py v3/benchmark_runner.py
