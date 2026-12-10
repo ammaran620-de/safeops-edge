@@ -9,6 +9,22 @@ The project is built around one practical operating principle: a safety signal i
 
 > **Demonstration boundary:** This release includes a complete interactive product walkthrough, a local SQLite-backed workspace API and a tested spatiotemporal rule-engine service. The camera scenes and seeded incident records are deterministic demo fixtures. No live RTSP stream, trained detector, multi-object tracking model, action-recognition model or Jetson runtime is connected in this release. Runtime performance is intentionally reported as *not measured* rather than estimated.
 
+## Version 3 — measured original CCTV benchmark
+
+V3 adds a measured eight-class baseline trained on the original 691-clip industrial CCTV dataset. It downloaded and hashed the original source videos, preserved the published 566-train / 125-test split, trained MobileNetV3-Small and evaluated all 125 held-out test clips.
+
+**Measured held-out accuracy: 59.20% · balanced accuracy: 68.07% · macro F1: 61.67% · unsafe recall: 87.50%.** This is a first CPU baseline, not a production-ready safety detector. It missed 8 unsafe clips and incorrectly flagged 26 safe clips. Authorized Intervention recall was only 6.67%, so more training and validation are required.
+
+**[Open the V3 benchmark review dashboard](https://ammaran620-de.github.io/safeops-edge/v3/)**
+
+- [V3 evidence and class-level results](v3/README.md)
+- [Successful real-data training and held-out evaluation](https://github.com/ammaran620-de/safeops-edge/actions/runs/48505926615)
+- [Metrics and per-clip predictions](v3/benchmark/latest/)
+- [Trained checkpoint](v3/benchmark/latest/best_model.pt)
+- [Original dataset](https://data.mendeley.com/datasets/xjmtb22pff/1)
+
+The public V3 dashboard is a read-only evidence report. The FastAPI operator application and local persistent database are provided as a separate source bundle; the GitHub Pages site does not host the API, MariaDB or original video streams.
+
 ## Version 2 — real CCTV dataset benchmark
 
 V2 is now documented under [v2/README.md](v2/README.md). It adds a real industrial CCTV video-classification experiment, MariaDB-backed evaluation records, a FastAPI review API and an evidence dashboard.
