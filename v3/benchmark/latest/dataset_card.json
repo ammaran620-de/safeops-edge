@@ -1,0 +1,13 @@
+{
+  "name": "Video Dataset for Safe and Unsafe Behaviours",
+  "doi": "10.17632/xjmtb22pff.1",
+  "license": "CC BY 4.0",
+  "repository": "Voxel51/Safe_and_Unsafe_Behaviours",
+  "revision": "7369ff1830b5f6c00f7d7383eeeaa90704bfc5b5",
+  "clips": 691,
+  "train": 566,
+  "test": 125,
+  "bytes": 9999951582,
+  "GiB": 9.313,
+  "manifest_sha256": "957bff522c3030d00d3f2bcc1284c47a9225dcf8d9cfed4db4d8f0a768aba0e7"
+}

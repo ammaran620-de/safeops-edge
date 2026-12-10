@@ -1,0 +1,126 @@
+clip_id,source_path,truth,prediction,confidence,unsafe_probability,correct
+6979231a91651488c3f85a05,data/0_te1.mp4,Safe Walkway Violation,Safe Walkway,0.989730715751648,0.010175722395160847,False
+6979231a91651488c3f85a09,data/0_te10.mp4,Safe Walkway Violation,Unauthorized Intervention,0.6435721516609192,0.9977855366305448,False
+6979231a91651488c3f85a0a,data/0_te11.mp4,Safe Walkway Violation,Unauthorized Intervention,0.8722348809242249,0.9987538421992213,False
+6979231a91651488c3f85a0b,data/0_te12.mp4,Safe Walkway Violation,Safe Walkway Violation,0.990743100643158,0.9979093279252993,True
+6979231a91651488c3f85a24,data/0_te13.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9845978021621704,0.9908322030096315,True
+6979231a91651488c3f85a25,data/0_te14.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9839975833892822,0.995445113065216,True
+6979231a91651488c3f85a26,data/0_te15.mp4,Safe Walkway Violation,Unauthorized Intervention,0.9663676023483276,0.9968968542816583,False
+6979231a91651488c3f85a27,data/0_te16.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9408590197563171,0.9948345508892089,True
+6979231a91651488c3f85a28,data/0_te17.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9528446793556213,0.997288683662191,True
+6979231a91651488c3f85a29,data/0_te18.mp4,Safe Walkway Violation,Safe Walkway Violation,0.5210469961166382,0.9817994852783158,True
+6979231a91651488c3f85a2a,data/0_te19.mp4,Safe Walkway Violation,Safe Walkway Violation,0.972666323184967,0.9952813591080485,True
+6979231a91651488c3f85a2b,data/0_te2.mp4,Safe Walkway Violation,Safe Walkway,0.9879996180534363,0.011887107144502806,False
+6979231a91651488c3f85a2c,data/0_te20.mp4,Safe Walkway Violation,Unauthorized Intervention,0.9231469035148621,0.9936015552957542,False
+6979231a91651488c3f85a2d,data/0_te21.mp4,Safe Walkway Violation,Safe Walkway,0.40564319491386414,0.24035258870571852,False
+6979231a91651488c3f85a2e,data/0_te22.mp4,Safe Walkway Violation,Opened Panel Cover,0.9192295074462891,0.9864213388646021,False
+6979231a91651488c3f85a2f,data/0_te23.mp4,Safe Walkway Violation,Closed Panel Cover,0.6221601963043213,0.26940257381647825,False
+6979231a91651488c3f85a30,data/0_te24.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9869864583015442,0.989065250963904,True
+6979231a91651488c3f85a31,data/0_te25.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9870584607124329,0.9906006675992103,True
+6979231a91651488c3f85a32,data/0_te26.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9836883544921875,0.9874686345210648,True
+6979231a91651488c3f85a33,data/0_te27.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9921244978904724,0.9960113001961872,True
+6979231a91651488c3f85a34,data/0_te28.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9501484632492065,0.9538732886503567,True
+6979231a91651488c3f85a35,data/0_te29.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9877288341522217,0.996125061159546,True
+6979231a91651488c3f85a36,data/0_te3.mp4,Safe Walkway Violation,Safe Walkway,0.9956515431404114,0.004278468061784224,False
+6979231a91651488c3f85a37,data/0_te30.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9815342426300049,0.9989041699082009,True
+6979231a91651488c3f85a38,data/0_te31.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9865368604660034,0.9988860345438297,True
+6979231a91651488c3f85a39,data/0_te32.mp4,Safe Walkway Violation,Safe Walkway Violation,0.9852920174598694,0.9991646920680068,True
+6979231a91651488c3f85a3a,data/0_te4.mp4,Safe Walkway Violation,Safe Walkway,0.9738494753837585,0.02599106115030736,False
+6979231a91651488c3f85a3b,data/0_te5.mp4,Safe Walkway Violation,Safe Walkway,0.6904757022857666,0.3086335666157538,False
+6979231a91651488c3f85a9d,data/0_te6.mp4,Safe Walkway Violation,Safe Walkway Violation,0.49804288148880005,0.5071577600101591,True
+6979231a91651488c3f85a9e,data/0_te7.mp4,Safe Walkway Violation,Unauthorized Intervention,0.913158655166626,0.9987563150207279,False
+6979231a91651488c3f85a9f,data/0_te8.mp4,Safe Walkway Violation,Unauthorized Intervention,0.9039394855499268,0.9972396148368716,False
+6979231a91651488c3f85aa0,data/0_te9.mp4,Safe Walkway Violation,Safe Walkway Violation,0.8774030804634094,0.9971190717078571,True
+6979231a91651488c3f85aa1,data/1_te1.mp4,Unauthorized Intervention,Unauthorized Intervention,0.9039394855499268,0.9972396148368716,True
+6979231a91651488c3f85aa2,data/1_te10.mp4,Unauthorized Intervention,Opened Panel Cover,0.9587725400924683,0.9823175565361453,False
+6979231a91651488c3f85aa3,data/1_te11.mp4,Unauthorized Intervention,Unauthorized Intervention,0.9998389482498169,0.9999622472778356,True
+6979231a91651488c3f85aa4,data/1_te2.mp4,Unauthorized Intervention,Unauthorized Intervention,0.9924352765083313,0.9998454637388932,True
+6979231a91651488c3f85aa5,data/1_te3.mp4,Unauthorized Intervention,Unauthorized Intervention,0.7877839803695679,0.9979856111167464,True
+6979231a91651488c3f85aa6,data/1_te4.mp4,Unauthorized Intervention,Safe Walkway Violation,0.6358222961425781,0.9940039907814935,False
+6979231a91651488c3f85aa7,data/1_te5.mp4,Unauthorized Intervention,Safe Walkway Violation,0.8852918744087219,0.9972714671166614,False
+6979231a91651488c3f85aa8,data/1_te6.mp4,Unauthorized Intervention,Unauthorized Intervention,0.999868631362915,0.9999803268681262,True
+6979231a91651488c3f85aa9,data/1_te7.mp4,Unauthorized Intervention,Unauthorized Intervention,0.6927220225334167,0.9790051348973066,True
+6979231a91651488c3f85aaa,data/1_te8.mp4,Unauthorized Intervention,Unauthorized Intervention,0.8325572609901428,0.984130996526801,True
+6979231a91651488c3f85aab,data/1_te9.mp4,Unauthorized Intervention,Unauthorized Intervention,0.8941953182220459,0.9886331575107761,True
+6979231a91651488c3f85aac,data/2_te1.mp4,Opened Panel Cover,Opened Panel Cover,0.8282600045204163,0.8286687650385147,True
+6979231a91651488c3f85aad,data/2_te10.mp4,Opened Panel Cover,Unauthorized Intervention,0.9452317953109741,0.9737644855340477,False
+6979231a91651488c3f85aae,data/2_te11.mp4,Opened Panel Cover,Opened Panel Cover,0.9951293468475342,0.9984443997527706,True
+6979231a91651488c3f85aaf,data/2_te12.mp4,Opened Panel Cover,Closed Panel Cover,0.6336807608604431,0.2243907516822219,False
+6979231a91651488c3f85ab0,data/2_te13.mp4,Opened Panel Cover,Opened Panel Cover,0.9886360168457031,0.9964100321667502,True
+6979231a91651488c3f85ab1,data/2_te2.mp4,Opened Panel Cover,Opened Panel Cover,0.9906917214393616,0.9944221387086145,True
+6979231a91651488c3f85ab2,data/2_te3.mp4,Opened Panel Cover,Opened Panel Cover,0.9931267499923706,0.996834822864912,True
+6979231a91651488c3f85ab3,data/2_te4.mp4,Opened Panel Cover,Opened Panel Cover,0.6222440004348755,0.6264207914300641,True
+6979231a91651488c3f85ab4,data/2_te5.mp4,Opened Panel Cover,Opened Panel Cover,0.5259799361228943,0.9928683966618337,True
+6979231a91651488c3f85ab5,data/2_te6.mp4,Opened Panel Cover,Opened Panel Cover,0.99303138256073,0.9966198621768854,True
+6979231a91651488c3f85ab6,data/2_te7.mp4,Opened Panel Cover,Opened Panel Cover,0.991915225982666,0.9957120963026682,True
+6979231a91651488c3f85ab7,data/2_te8.mp4,Opened Panel Cover,Opened Panel Cover,0.9686357975006104,0.9873804180242587,True
+6979231a91651488c3f85ab8,data/2_te9.mp4,Opened Panel Cover,Opened Panel Cover,0.5987693071365356,0.5988680786914315,True
+6979231a91651488c3f85ab9,data/3_te1.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,1.0,1.0000000378164922,True
+6979231a91651488c3f85aba,data/3_te2.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,0.9999964237213135,0.9999966289019161,True
+6979231a91651488c3f85abb,data/3_te3.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,0.9999997615814209,0.9999997888568831,True
+6979231a91651488c3f85abc,data/3_te4.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,0.999998927116394,0.9999991827425866,True
+6979231a91651488c3f85abd,data/3_te5.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,0.9999997615814209,0.9999997885657668,True
+6979231a91651488c3f85abe,data/3_te6.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,0.9999985694885254,0.9999987244020181,True
+6979231a91651488c3f85abf,data/3_te7.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,0.9999997615814209,0.9999998123741913,True
+6979231a91651488c3f85ac0,data/3_te8.mp4,Carrying Overload with Forklift,Carrying Overload with Forklift,0.9999995231628418,0.9999995934857667,True
+6979231a91651488c3f85ac1,data/4_te1.mp4,Safe Walkway,Closed Panel Cover,0.5087016224861145,0.3261375050060451,False
+6979231a91651488c3f85ac2,data/4_te10.mp4,Safe Walkway,Safe Walkway,0.9590921998023987,0.040718605761867366,True
+6979231a91651488c3f85ac3,data/4_te11.mp4,Safe Walkway,Safe Walkway,0.9926803708076477,0.007168686393470125,True
+6979231a91651488c3f85ac4,data/4_te12.mp4,Safe Walkway,Safe Walkway,0.7321324348449707,0.26740213244920596,True
+6979231a91651488c3f85ac5,data/4_te13.mp4,Safe Walkway,Safe Walkway,0.8155018091201782,0.1826719587261323,True
+6979231a91651488c3f85ac6,data/4_te14.mp4,Safe Walkway,Safe Walkway,0.940839946269989,0.0585471127051278,True
+6979231a91651488c3f85ac7,data/4_te15.mp4,Safe Walkway,Safe Walkway,0.9893766641616821,0.010545323038513743,True
+6979231a91651488c3f85ac8,data/4_te16.mp4,Safe Walkway,Safe Walkway,0.9085341691970825,0.09056891412910772,True
+6979231a91651488c3f85ac9,data/4_te17.mp4,Safe Walkway,Safe Walkway Violation,0.8484273552894592,0.8599943365552463,False
+6979231a91651488c3f85aca,data/4_te18.mp4,Safe Walkway,Safe Walkway Violation,0.9784454107284546,0.9835548855335219,False
+6979231a91651488c3f85acb,data/4_te19.mp4,Safe Walkway,Safe Walkway Violation,0.9779942631721497,0.9848061168304412,False
+6979231a91651488c3f85acc,data/4_te2.mp4,Safe Walkway,Opened Panel Cover,0.7191128730773926,0.8657605070620775,False
+6979231a91651488c3f85acd,data/4_te20.mp4,Safe Walkway,Unauthorized Intervention,0.8828422427177429,0.9973001229936926,False
+6979231a91651488c3f85ace,data/4_te21.mp4,Safe Walkway,Opened Panel Cover,0.7731286287307739,0.7734245121741878,False
+6979231a91651488c3f85acf,data/4_te22.mp4,Safe Walkway,Opened Panel Cover,0.33281010389328003,0.5477903762366623,False
+6979231a91651488c3f85ad0,data/4_te23.mp4,Safe Walkway,Closed Panel Cover,0.5961744785308838,0.2623933092691004,False
+6979231a91651488c3f85ad1,data/4_te24.mp4,Safe Walkway,Closed Panel Cover,0.7404809594154358,0.15620699292048812,False
+6979231a91651488c3f85ad2,data/4_te25.mp4,Safe Walkway,Closed Panel Cover,0.646727979183197,0.24215182662010193,False
+6979231a91651488c3f85ad3,data/4_te3.mp4,Safe Walkway,Safe Walkway,0.43485862016677856,0.5597554804990068,True
+6979231a91651488c3f85ad4,data/4_te4.mp4,Safe Walkway,Unauthorized Intervention,0.8958091139793396,0.9896967617150949,False
+6979231a91651488c3f85ad5,data/4_te5.mp4,Safe Walkway,Unauthorized Intervention,0.46292778849601746,0.6108833909966052,False
+6979231a91651488c3f85ad6,data/4_te6.mp4,Safe Walkway,Opened Panel Cover,0.9902349710464478,0.9950215832850517,False
+6979231a91651488c3f85ad7,data/4_te7.mp4,Safe Walkway,Opened Panel Cover,0.9291500449180603,0.9714426583086606,False
+6979231a91651488c3f85ad8,data/4_te8.mp4,Safe Walkway,Closed Panel Cover,0.6614171266555786,0.21431080787442625,False
+6979231a91651488c3f85ad9,data/4_te9.mp4,Safe Walkway,Closed Panel Cover,0.6221601963043213,0.26940257381647825,False
+6979231a91651488c3f85ada,data/5_te1.mp4,Authorized Intervention,Opened Panel Cover,0.7801837921142578,0.9086430477082104,False
+6979231a91651488c3f85adb,data/5_te10.mp4,Authorized Intervention,Opened Panel Cover,0.7674027681350708,0.7676830016395684,False
+6979231a91651488c3f85adc,data/5_te11.mp4,Authorized Intervention,Opened Panel Cover,0.8344226479530334,0.8347437116747578,False
+6979231a91651488c3f85add,data/5_te12.mp4,Authorized Intervention,Opened Panel Cover,0.8910865783691406,0.8918180261423458,False
+6979231a91651488c3f85ade,data/5_te13.mp4,Authorized Intervention,Opened Panel Cover,0.8483403325080872,0.8576339841019944,False
+6979231a91651488c3f85adf,data/5_te14.mp4,Authorized Intervention,Opened Panel Cover,0.4421673119068146,0.7468600240536034,False
+6979231a91651488c3f85ae0,data/5_te15.mp4,Authorized Intervention,Authorized Intervention,0.7052735686302185,0.2945981826555908,True
+6979231a91651488c3f85ae1,data/5_te2.mp4,Authorized Intervention,Unauthorized Intervention,0.4935895800590515,0.7703612361801788,False
+6979231a91651488c3f85ae2,data/5_te3.mp4,Authorized Intervention,Opened Panel Cover,0.6653493642807007,0.6816641677032749,False
+6979231a91651488c3f85ae3,data/5_te4.mp4,Authorized Intervention,Opened Panel Cover,0.8419471979141235,0.8426650453108664,False
+6979231a91651488c3f85ae4,data/5_te5.mp4,Authorized Intervention,Opened Panel Cover,0.9608548879623413,0.9698506670611096,False
+6979231a91651488c3f85ae5,data/5_te6.mp4,Authorized Intervention,Opened Panel Cover,0.8134962320327759,0.8263923284794146,False
+6979231a91651488c3f85ae6,data/5_te7.mp4,Authorized Intervention,Opened Panel Cover,0.5357921719551086,0.537217959893951,False
+6979231a91651488c3f85ae7,data/5_te8.mp4,Authorized Intervention,Opened Panel Cover,0.6964020729064941,0.6968733102277724,False
+6979231a91651488c3f85ae8,data/5_te9.mp4,Authorized Intervention,Opened Panel Cover,0.985228419303894,0.9881647473503108,False
+6979231a91651488c3f85ae9,data/6_te1.mp4,Closed Panel Cover,Closed Panel Cover,0.7464182376861572,0.2219236248638481,True
+6979231a91651488c3f85aea,data/6_te10.mp4,Closed Panel Cover,Closed Panel Cover,0.7331359386444092,0.18081167293712497,True
+6979231a91651488c3f85aeb,data/6_te11.mp4,Closed Panel Cover,Unauthorized Intervention,0.9211521148681641,0.9843621078180149,False
+6979231a91651488c3f85aec,data/6_te12.mp4,Closed Panel Cover,Closed Panel Cover,0.483858197927475,0.312646652571857,True
+6979231a91651488c3f85aed,data/6_te13.mp4,Closed Panel Cover,Closed Panel Cover,0.6091551780700684,0.2588878492824733,True
+6979231a91651488c3f85aee,data/6_te2.mp4,Closed Panel Cover,Closed Panel Cover,0.534280002117157,0.26459734328091145,True
+6979231a91651488c3f85aef,data/6_te3.mp4,Closed Panel Cover,Closed Panel Cover,0.8730807900428772,0.08795935579109937,True
+6979231a91651488c3f85af0,data/6_te4.mp4,Closed Panel Cover,Closed Panel Cover,0.8135615587234497,0.16442187887150794,True
+6979231a91651488c3f85af1,data/6_te5.mp4,Closed Panel Cover,Closed Panel Cover,0.711483895778656,0.20176939386874437,True
+6979231a91651488c3f85af2,data/6_te6.mp4,Closed Panel Cover,Closed Panel Cover,0.5777497887611389,0.3193360776640475,True
+6979231a91651488c3f85af3,data/6_te7.mp4,Closed Panel Cover,Closed Panel Cover,0.9129021167755127,0.056656139611732215,True
+6979231a91651488c3f85af4,data/6_te8.mp4,Closed Panel Cover,Closed Panel Cover,0.5928808450698853,0.27884111227467656,True
+6979231a91651488c3f85af5,data/6_te9.mp4,Closed Panel Cover,Closed Panel Cover,0.6309829354286194,0.24967898381873965,True
+6979231a91651488c3f85af6,data/7_te1.mp4,Safe Carrying,Safe Carrying,1.0,6.643050021962887e-09,True
+6979231a91651488c3f85af7,data/7_te2.mp4,Safe Carrying,Safe Carrying,1.0,1.7504497146908493e-08,True
+6979231a91651488c3f85af8,data/7_te3.mp4,Safe Carrying,Safe Carrying,0.9999998807907104,4.372985745043634e-08,True
+6979231a91651488c3f85af9,data/7_te4.mp4,Safe Carrying,Safe Carrying,0.9999998807907104,5.2446423232099804e-08,True
+6979231a91651488c3f85afa,data/7_te5.mp4,Safe Carrying,Safe Carrying,0.9999998807907104,3.904229346415877e-08,True
+6979231a91651488c3f85afb,data/7_te6.mp4,Safe Carrying,Safe Carrying,1.0,3.3949950586269553e-09,True
+6979231a91651488c3f85afc,data/7_te7.mp4,Safe Carrying,Safe Carrying,1.0,5.720024178704902e-09,True
+6979231a91651488c3f85afd,data/7_te8.mp4,Safe Carrying,Safe Carrying,0.9999998807907104,3.705719725174972e-08,True
