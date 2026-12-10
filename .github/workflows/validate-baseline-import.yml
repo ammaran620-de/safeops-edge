@@ -1,0 +1,88 @@
+name: Validate measured benchmark import
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ml/import_reference_benchmark.py"
+      - "ml/model.py"
+      - ".github/workflows/validate-baseline-import.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install application dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Import real benchmark into a fresh SQLite database
+        env:
+          DATABASE_URL: sqlite:///./tmp-import/safeops.db
+          SAFEOPS_DATA_DIR: ./tmp-import
+        run: |
+          mkdir -p tmp-import
+          python -m ml.import_reference_benchmark --data-dir ./tmp-import --database-url "sqlite:///./tmp-import/safeops.db"
+
+      - name: Verify imported records and live API response
+        env:
+          DATABASE_URL: sqlite:///./tmp-import/safeops.db
+          SAFEOPS_DATA_DIR: ./tmp-import
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from sqlalchemy import create_engine, text
+          from fastapi.testclient import TestClient
+          from app.main import app
+
+          db = create_engine("sqlite:///./tmp-import/safeops.db")
+          with db.connect() as con:
+              checks = {
+                  "datasets": con.execute(text("SELECT COUNT(*) FROM datasets")).scalar_one(),
+                  "clips": con.execute(text("SELECT COUNT(*) FROM dataset_clips")).scalar_one(),
+                  "models": con.execute(text("SELECT COUNT(*) FROM model_artifacts")).scalar_one(),
+                  "evaluations": con.execute(text("SELECT COUNT(*) FROM evaluation_runs WHERE split='test' AND status='completed'")).scalar_one(),
+                  "predictions": con.execute(text("SELECT COUNT(*) FROM predictions")).scalar_one(),
+              }
+          assert checks == {"datasets": 1, "clips": 691, "models": 1, "evaluations": 1, "predictions": 125}, checks
+          checkpoint = Path("tmp-import/artifacts/reference-run-7f977f37/application_model.pt")
+          assert checkpoint.is_file() and checkpoint.stat().st_size > 1_000_000
+          manifest = Path("tmp-import/artifacts/reference-run-7f977f37/manifest.csv")
+          assert manifest.is_file()
+          with TestClient(app) as client:
+              health = client.get("/api/v2/health")
+              summary = client.get("/api/v2/summary")
+              predictions = client.get("/api/v2/predictions?limit=5")
+              evaluations = client.get("/api/v2/evaluations")
+              assert health.status_code == 200, health.text
+              assert health.json()["database"] == "sqlite"
+              assert summary.status_code == 200, summary.text
+              data = summary.json()
+              assert data["clips"] == 691 and data["available_clips"] == 0, data
+              assert data["metrics_status"] == "measured" and data["latest_evaluation"]["sample_count"] == 125, data
+              assert data["models"] == 1 and data["pending_reviews"] == 125, data
+              assert predictions.status_code == 200 and predictions.json()["total"] == 125
+              assert evaluations.status_code == 200 and evaluations.json()[0]["sample_count"] == 125
+              print(json.dumps({"database": health.json(), "counts": checks,
+                                "summary": data, "first_prediction": predictions.json()["items"][0]},
+                               indent=2, default=str))
+          print("IMPORT VALIDATION PASSED: 691 clip records, 125 measured predictions, checkpoint and API are available. Original media remains un-synced.")
+          PY
