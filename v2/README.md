@@ -18,6 +18,10 @@ Eight clip-level labels:
 
 This is video-level classification, not person detection, tracking, PPE detection, event localization, collision prediction, or live RTSP inference. The source represents one facility and two viewpoints; benchmark results do not prove performance at other sites.
 
+## Published research context
+
+A related study by the dataset authors, *Unsafe-Net*, reports 95.81% classification accuracy for a YOLOv4 + ConvLSTM pipeline on the four unsafe classes and 64 held-out unsafe clips. This is a published result for a different model and narrower task, **not the V2 MobileNetV3 eight-class score**. V2 must report its own result only after all 125 held-out test clips are evaluated. Reference: https://doi.org/10.1007/s11042-024-19276-8.
+
 ## Model and protocol
 
 - MobileNetV3-Small initialized from ImageNet weights.
