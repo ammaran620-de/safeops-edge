@@ -16,6 +16,10 @@ MobileNetV3-Small initialized from ImageNet weights. Uniformly sample eight fram
 - Evaluate the held-out test split after training; do not use test metrics to select checkpoints or thresholds.
 - The source represents two cameras at one site. Results do not establish cross-camera or cross-site generalisation. The manifest currently records sample-level train/test tags, not a separately verified physical camera/site holdout.
 
+## Published comparison (not this run)
+
+The related *Unsafe-Net* paper reports 95.81% classification accuracy using YOLOv4 + ConvLSTM on the four unsafe classes, with 64 held-out unsafe clips. This is useful context but is not directly comparable with V2: V2 classifies all eight safe/unsafe labels and evaluates the full 125-clip test partition using MobileNetV3-Small mean-logit pooling. Do not display 95.81% as a V2 metric. Reference: https://doi.org/10.1007/s11042-024-19276-8.
+
 ## Primary metrics
 
 - Eight-class accuracy and balanced accuracy.
