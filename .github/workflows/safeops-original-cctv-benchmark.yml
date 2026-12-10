@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           base64 --decode v3-source/real_cctv_benchmark.py.gz.b64 | gzip -dc > real_cctv_benchmark.py
-          echo "22f7b6d722d074c94aba089171b24785e2ade02ea85ca58207d34bdffe3ee8c1  real_cctv_benchmark.py" | sha256sum --check
+          echo "97123190e630a85078f59f358e2ae9a402f4c5531e1f9b6e8b000ec46618248e  real_cctv_benchmark.py" | sha256sum --check
           python -m py_compile real_cctv_benchmark.py
 
       - name: Set up Python
