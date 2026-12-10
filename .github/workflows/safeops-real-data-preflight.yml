@@ -1,0 +1,78 @@
+name: SafeOps real-data runner preflight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/safeops-real-data-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect runner capacity and original dataset endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          python - <<'PY'
+          import json, shutil, urllib.request
+          manifest_url = "https://huggingface.co/datasets/Voxel51/Safe_and_Unsafe_Behaviours/resolve/main/samples.json"
+          request = urllib.request.Request(manifest_url, headers={"User-Agent": "SafeOpsEdge/3.2 real-data-preflight"})
+          with urllib.request.urlopen(request, timeout=60) as response:
+              document = json.load(response)
+              revision = response.headers.get("X-Repo-Commit")
+          samples = document.get("samples", [])
+          total = sum(int((sample.get("metadata") or {}).get("size_bytes") or 0) for sample in samples)
+          splits = {"train": 0, "test": 0}
+          paths = set()
+          for sample in samples:
+              tags = set(sample.get("tags") or []).intersection(splits)
+              if len(tags) != 1:
+                  raise SystemExit("Source manifest contains an ambiguous train/test split.")
+              splits[next(iter(tags))] += 1
+              path = sample.get("filepath", "")
+              if not path.startswith("data/") or path in paths:
+                  raise SystemExit("Source manifest contains an unsafe or duplicate video path.")
+              paths.add(path)
+          free = shutil.disk_usage("/").free
+          required = total + 1024**3
+          print(json.dumps({
+              "dataset_revision": revision,
+              "clips": len(samples),
+              "splits": splits,
+              "dataset_bytes": total,
+              "dataset_gib": round(total / 1024**3, 2),
+              "runner_free_bytes": free,
+              "runner_free_gib": round(free / 1024**3, 2),
+              "required_with_reserve_gib": round(required / 1024**3, 2)
+          }, indent=2))
+          if len(samples) != 691 or splits != {"train": 566, "test": 125}:
+              raise SystemExit("Published dataset inventory does not match the locked SafeOps benchmark.")
+          if not revision:
+              raise SystemExit("Hugging Face did not return an immutable source revision.")
+          if free < required:
+              raise SystemExit("Runner does not have enough free storage for the complete original dataset.")
+          first_path = samples[0]["filepath"]
+          file_url = f"https://huggingface.co/datasets/Voxel51/Safe_and_Unsafe_Behaviours/resolve/{revision}/{first_path}"
+          range_request = urllib.request.Request(
+              file_url,
+              headers={"User-Agent": "SafeOpsEdge/3.2 real-data-preflight", "Range": "bytes=0-1023"}
+          )
+          with urllib.request.urlopen(range_request, timeout=45) as response:
+              print(json.dumps({
+                  "sample_file_status": response.status,
+                  "content_range": response.headers.get("Content-Range"),
+                  "content_length": response.headers.get("Content-Length"),
+                  "download_endpoint_reachable": response.status in (200, 206)
+              }, indent=2))
+              if response.status not in (200, 206):
+                  raise SystemExit("Sample video file endpoint was not reachable.")
+              response.read(1024)
+          print("PREFLIGHT PASSED: runner can reach the source and has sufficient disk for all original clips.")
+          PY
