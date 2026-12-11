@@ -1,0 +1,111 @@
+name: SafeOps efficient temporal MobileNet benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "v3/mobile_temporal_benchmark.py"
+      - ".github/workflows/safeops-mobile-temporal.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safeops-mobile-temporal-benchmark
+  cancel-in-progress: false
+
+jobs:
+  train-and-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify runner disk capacity
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          python - <<'PY'
+          import shutil
+          free = shutil.disk_usage("/").free
+          print(f"Free disk: {free / 1024**3:.2f} GiB")
+          if free < 12 * 1024**3:
+              raise SystemExit("At least 12 GiB free disk is required for the pinned CCTV dataset.")
+          PY
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU training dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy pandas requests scikit-learn matplotlib opencv-python-headless pymysql
+
+      - name: Compile benchmark source
+        run: python -m py_compile v3/mobile_temporal_benchmark.py v3/benchmark_runner.py
+
+      - name: Train temporal MobileNet and evaluate all official test clips
+        env:
+          OMP_NUM_THREADS: "4"
+          MKL_NUM_THREADS: "4"
+          OPENCV_FFMPEG_CAPTURE_OPTIONS: "threads;1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python v3/mobile_temporal_benchmark.py \
+            --epochs 24 \
+            --batch-size 6 \
+            --frames 8 \
+            --size 160 \
+            --workers 4 \
+            --patience 7 \
+            --seed 42
+
+      - name: Verify held-out metrics and evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, csv
+          root = pathlib.Path("artifacts/safeops-mobile-temporal")
+          required = ["metrics.json", "predictions.csv", "training_history.json", "best_model.pt", "confusion_matrix.png", "benchmark-report.md"]
+          missing = [name for name in required if not (root / name).is_file() or (root / name).stat().st_size == 0]
+          if missing:
+              raise SystemExit(f"Missing benchmark evidence: {missing}")
+          metrics = json.loads((root / "metrics.json").read_text())
+          assert metrics["sample_count"] == 125, metrics.get("sample_count")
+          assert metrics["run"]["test"] == 125
+          assert metrics["correct_clips"] + metrics["incorrect_clips"] == 125
+          with (root / "predictions.csv").open(newline="") as handle:
+              rows = list(csv.DictReader(handle))
+          assert len(rows) == 125, len(rows)
+          print(json.dumps({
+              "accuracy_percent": round(metrics["accuracy"] * 100, 2),
+              "correct": metrics["correct_clips"],
+              "test_clips": 125,
+              "balanced_accuracy_percent": round(metrics["balanced_accuracy"] * 100, 2),
+              "macro_f1_percent": round(metrics["macro_f1"] * 100, 2),
+              "best_epoch": metrics["run"]["best_epoch"],
+              "architecture": metrics["run"]["architecture"]
+          }, indent=2))
+          PY
+
+      - name: Upload checkpoint and reproducible benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safeops-mobile-temporal-benchmark
+          path: |
+            artifacts/safeops-mobile-temporal/
+            data/real-cctv/manifest.csv
+            data/real-cctv/dataset_card.json
+          if-no-files-found: warn
+          retention-days: 90
